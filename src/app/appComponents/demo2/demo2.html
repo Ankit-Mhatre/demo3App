@@ -1,0 +1,36 @@
+<div class="board-container">
+    <h3 class="title">Retrospective</h3>
+
+    <div class="cards-container">
+        <div class="inner-cards" *ngFor="let section of cardsSection">
+            <div class="head-section">
+                <span>{{section.title}}</span> <span class="btn" (click)="addCard(section)"> + </span>
+            </div>
+            <div class="card-list">
+                <div 
+                  class="card" 
+                  *ngFor="let card of section.cards" 
+                  [ngClass]="section.color"
+                >
+        
+                  <input 
+                    *ngIf="card.isEditing"
+                    [id]="card.id"
+                    type="text" 
+                    [(ngModel)]="card.text" 
+                    (keydown.enter)="onEnter(card, section)"
+                    (blur)="onEnter(card, section)"
+                    placeholder="Enter text..."
+                    autofocus
+                  />
+          
+                  <ng-container *ngIf="!card.isEditing">
+                    <p>{{ card.text }}</p>
+                    <span class="votes">+0</span>
+                  </ng-container>
+                </div>
+              </div>
+        </div>  
+        
+    </div>
+</div>

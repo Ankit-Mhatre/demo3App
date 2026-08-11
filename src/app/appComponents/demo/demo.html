@@ -1,0 +1,23 @@
+<p>demo works!</p>
+
+@if(validUser) {
+    <div>User is valid</div>
+} @else {
+    <div>User is invalid</div>
+}
+
+@for(pro of products; track pro.id){
+    <div><span>{{pro.id}}</span> <span>{{pro.name}}</span> <span>{{pro.price}}</span></div>
+}
+
+@switch(numb){
+    @case ('one') {
+        <div>Number One</div>
+    }
+    @case ('two') {
+        <div>Number Two</div>
+    } 
+    @default {
+        <div>Number No</div>
+    }
+}
